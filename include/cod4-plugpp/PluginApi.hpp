@@ -133,6 +133,8 @@ void Com_QueueEvent(int time, sysEventType_t type, int value, int value2, int pt
 qboolean SV_Map(const char* levelname);
 void SV_MapRestart(qboolean fastrestart);
 void SV_ScreenshotClient(client_t* cl, const char* name);
+void SV_RecordClient(client_t* cl, char* basename);
+void SV_StopRecord(client_t* cl);
 }
 
 const char* BG_WeaponName(int weapon);
