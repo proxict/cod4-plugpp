@@ -15,6 +15,10 @@ PluginEntry::PluginEntry() {
 }
 
 PluginEntry::~PluginEntry() {
+    mPlugin.reset(nullptr);
+    if (mAtExit) {
+        mAtExit();
+    }
     Plugin_Printf("^2Plugin entry destroyed\n");
 }
 

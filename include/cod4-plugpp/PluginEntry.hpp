@@ -1,6 +1,7 @@
 #ifndef COD4_PLUGPP_INCLUDE_COD4_PLUGPP_PLUGINENTRY_HPP_
 #define COD4_PLUGPP_INCLUDE_COD4_PLUGPP_PLUGINENTRY_HPP_
 
+#include <functional>
 #include <memory>
 #include <utility>
 
@@ -21,8 +22,11 @@ public:
         mPlugin = std::make_unique<TPlugin>(std::forward<TArgs>(args)...);
     }
 
+    void atExit(std::function<void()> atexit) { mAtExit = std::move(atexit); }
+
 private:
     std::unique_ptr<Plugin> mPlugin;
+    std::function<void()> mAtExit;
 };
 
 } // namespace plugpp
